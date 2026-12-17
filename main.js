@@ -164,15 +164,45 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Split big headings into masked words so they rise in one by one.
+  $$(".hero h1, .section-heading h2, .contact-copy h2, .next-card h2").forEach(heading => {
+    let n = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(" "); return; }
+            const w = createElement("span", "w");
+            const inner = createElement("span", "", part, w);
+            inner.style.setProperty("--wi", n++);
+            frag.append(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== "BR") walk(child);
+      });
+    };
+    walk(heading);
+    heading.setAttribute("aria-label", heading.textContent.replace(/\s+/g, " ").trim());
+  });
+
+  // Elements rise in together with a soft stagger once the intro curtain lifts.
   const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
+    const batch = entries.filter(entry => entry.isIntersecting);
+    batch.forEach((entry, i) => {
+      entry.target.style.setProperty("--rd", `${Math.min(i, 5) * 0.09}s`);
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
-  $$(".reveal").forEach(element => revealObserver.observe(element));
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  (window.introReady || Promise.resolve()).then(() => $$(".reveal").forEach(element => revealObserver.observe(element)));
+
+  // Thin progress bar along the top edge.
+  const bar = createElement("div", "scroll-progress", undefined, document.body);
+  const updateBar = () => bar.style.transform = `scaleX(${Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  addEventListener("scroll", updateBar, { passive: true });
+  updateBar();
 
   // Verified highlight counts use values already shown in the portfolio.
   const counters = $$("[data-count]");

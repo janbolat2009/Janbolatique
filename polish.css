@@ -1,0 +1,138 @@
+/* ===== Logo (light = black, dark = white) ===== */
+.wordmark-logo{width:32px;height:32px;object-fit:contain;display:block;transition:transform .6s var(--ease-out)}
+.logo-dark{display:none}
+[data-theme="dark"] .logo-light{display:none}
+[data-theme="dark"] .logo-dark{display:block}
+.wordmark:hover .wordmark-logo{transform:rotate(-8deg) scale(1.1)}
+.site-footer .wordmark-logo{width:30px;height:30px}
+
+/* ===== Bigger, clearer type ===== */
+body .hero-lede{font-size:19px;line-height:1.6;max-width:480px}
+body .intro-inner p{font-size:clamp(20px,2.4vw,28px);line-height:1.5}
+body .about-story p{font-size:17px;line-height:1.8}
+body .leadership-card p,body .timeline-entry p,body .project-info p,body .achievement-card p,body .event-details p,
+body .skill-group p,body .beyond-skills p,body .freelance-line p,body .club-panel-body p,body .case-description,body .modal-lede{font-size:15.5px;line-height:1.7}
+body .program-item p,body .programs-heading>p{font-size:15px;line-height:1.6}
+body .events-intro{font-size:18px;line-height:1.6}
+body .next-card p{font-size:17px;line-height:1.7}
+body .contact-copy>p:not(.section-index){font-size:18px;line-height:1.6}
+body .project-info p,body .project-feature .project-info p{min-height:0}
+body .project-info h3{font-size:26px}
+body .event-details h3{font-size:26px}
+body .timeline-entry h3,body .achievement-card h3{font-size:19px}
+body .program-item h4{font-size:19px}
+body .mini-profile h3{font-size:19px}
+body .exam-row{font-size:14px}
+body .exam-row small{font-size:12px}
+body .floating-note,body .floating-note strong{font-size:12.5px}
+body .meeting-option small{font-size:13px}
+body .meeting-option strong{font-size:16px}
+body .stat-item strong{font-size:48px}
+body .stat-item span{font-size:13px}
+/* mono labels */
+body :is(.eyebrow,.hero-kicker,.section-index,.timeline-meta,.timeline-date,.exam-overline,.skill-category,.event-eyebrow,.event-bottom,.event-facts,
+ .achievement-label,.achievement-bottom,.program-status,.project-number,.intro-label,.scroll-cue,.freelance-label,.club-role,.mini-label,
+ .portrait-index,.art-caption,.art-label,.event-photo-label,.back-top,.modal-foot,.command-label,.leadership-organization,.leadership-status){font-size:11.5px;letter-spacing:.1em}
+body .availability-copy,body .location-copy{font-size:12px}
+/* tags + pills */
+body :is(.project-tags span,.skill-pills span,.club-tags span,.leadership-tags span){font-size:12px;padding:6px 11px}
+/* buttons + links */
+body .button{font-size:14px}
+body .button-small{font-size:13px}
+body .nav-links a{font-size:14px}
+body :is(.text-link,.case-link,.project-site){font-size:13.5px}
+body .contact-email,body .copy-email,body .contact-links a{font-size:14px}
+body .form-grid label,body .form-submit-row p{font-size:13px}
+body .form-grid input,body .form-grid select,body .form-grid textarea{font-size:15px}
+body .footer-inner,body .footer-inner span,body .footer-copyright{font-size:13px}
+body .case-note,body .exam-foot{font-size:12px}
+@media(max-width:560px){
+  body .hero-lede{font-size:17px}
+  body .about-story p{font-size:16px}
+  body .leadership-card p,body .timeline-entry p,body .project-info p,body .achievement-card p,body .event-details p,body .skill-group p,
+  body .beyond-skills p,body .freelance-line p,body .club-panel-body p,body .program-item p,body .events-intro,body .next-card p,body .contact-copy>p:not(.section-index){font-size:15px}
+  body .stat-item strong{font-size:34px}
+  body .stat-item span{font-size:11px}
+  body .event-facts,body .event-bottom{font-size:10.5px}
+  body :is(.eyebrow,.hero-kicker,.section-index,.timeline-meta,.timeline-date,.achievement-label,.achievement-bottom,.project-number,.skill-category){font-size:10.5px}
+}
+
+/* ===== Hover / press feedback ===== */
+a,button,.meeting-option,.project-card,.program-item{-webkit-tap-highlight-color:transparent}
+.button,.icon-button,.copy-email,.case-link,.project-site,.text-link,.contact-links a,.contact-email,.meeting-option,.command-list button,.menu-toggle{
+  transition:transform .45s var(--ease-out),background-color .3s,color .3s,border-color .3s,box-shadow .45s var(--ease-out)}
+.button:hover{box-shadow:0 12px 30px -10px rgba(32,39,35,.35)}
+.button-lime:hover{box-shadow:0 14px 34px -10px rgba(150,200,60,.7)}
+.button:active,.icon-button:active,.copy-email:active,.menu-toggle:active{transform:scale(.95)!important;transition-duration:.12s}
+.button span,.case-link span,.project-site span,.text-link span,.contact-links a span,.contact-email span,.project-open,.program-arrow,.meeting-arrow{
+  display:inline-block;transition:transform .5s var(--ease-out)}
+.button:hover span,.case-link:hover span,.project-site:hover span,.text-link:hover span,.contact-links a:hover span,.contact-email:hover span,.meeting-option:hover .meeting-arrow{transform:translate(4px,-4px)}
+.program-item:hover .program-arrow{transform:translate(5px,-5px)}
+.theme-toggle .theme-icon{display:inline-block;transition:transform .7s var(--ease-out)}
+.theme-toggle:hover .theme-icon{transform:rotate(180deg)}
+.theme-toggle.spin .theme-icon{transform:rotate(360deg)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-out)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.contact-links a,.contact-email,.copy-email{position:relative}
+.timeline-entry{transition:transform .6s var(--ease-out)}
+.timeline-entry:hover{transform:translateX(8px)}
+.timeline-pin{transition:transform .5s var(--ease-out),box-shadow .5s}
+.timeline-entry:hover .timeline-pin{transform:scale(1.5);box-shadow:0 0 0 6px rgba(215,255,119,.45)}
+.program-item{transition:padding .5s var(--ease-out),background-color .4s}
+.program-item:hover{padding-left:14px}
+.exam-row{transition:transform .4s var(--ease-out)}
+.exam-row:hover{transform:translateX(5px)}
+.project-art>*{transition:transform .9s var(--ease-out)}
+.project-card:hover .project-art>*{transform:scale(1.07) rotate(-1.5deg)}
+.event-photo{overflow:hidden}
+.event-photo img,.beyond-skills img{transition:transform 1.2s var(--ease-out)}
+.event-card:hover .event-photo img,.beyond-skills:hover img{transform:scale(1.06)}
+.project-tags span,.skill-pills span,.club-tags span,.leadership-tags span{transition:transform .4s var(--ease-out),background-color .3s,color .3s,border-color .3s}
+.project-tags span:hover,.skill-pills span:hover,.club-tags span:hover,.leadership-tags span:hover{transform:translateY(-3px);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.stat-item{transition:transform .5s var(--ease-out)}
+.stat-item:hover{transform:translateY(-4px)}
+.meeting-option:hover{transform:translateX(6px)}
+.meeting-option:active{transform:scale(.98)}
+.command-list button{transition:transform .35s var(--ease-out),background-color .25s}
+.command-list button:hover{transform:translateX(4px)}
+
+/* form */
+.form-grid input,.form-grid select,.form-grid textarea{transition:border-color .3s,box-shadow .4s var(--ease-out),transform .4s var(--ease-out)}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(215,255,119,.45);transform:translateY(-2px)}
+
+/* modals */
+dialog.modal,dialog.command-modal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .45s var(--ease-out),transform .55s var(--ease-out),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog.modal[open],dialog.command-modal[open]{opacity:1;transform:none}
+@starting-style{dialog.modal[open],dialog.command-modal[open]{opacity:0;transform:translateY(24px) scale(.97)}}
+dialog::backdrop{background:rgba(10,14,12,.5);backdrop-filter:blur(0);transition:backdrop-filter .5s,background-color .5s}
+dialog[open]::backdrop{backdrop-filter:blur(6px)}
+.modal-close{transition:transform .5s var(--ease-out),background-color .3s}
+.modal-close:hover{transform:rotate(90deg)}
+.toast{transition:opacity .4s var(--ease-out),transform .5s var(--ease-out)}
+
+/* ===== Pointer-driven effects (set by interactions.js) ===== */
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;z-index:1;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(215,255,119,.16),transparent 60%)}
+.glow:hover::before{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .7s var(--ease-out) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.button,.copy-email,.meeting-option{position:relative;overflow:hidden}
+.cursor-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:300;
+  opacity:0;transition:width .4s var(--ease-out),height .4s var(--ease-out),margin .4s var(--ease-out),background-color .3s,opacity .3s,border-color .3s}
+.cursor-ring.on{opacity:.55}
+.cursor-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(215,255,119,.35);border-color:transparent;opacity:.9}
+.cursor-ring.down{width:22px;height:22px;margin:-11px 0 0 -11px}
+.cursor-dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:300;opacity:0;transition:opacity .3s}
+.cursor-dot.on{opacity:1}
+@media(hover:none),(pointer:coarse){.cursor-ring,.cursor-dot{display:none}}
+[data-theme="dark"] .cursor-ring{border-color:var(--ink)}
+.hero-orb{transition:transform 1.2s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){.tilt,.glow::before,.cursor-ring,.cursor-dot{transform:none!important;display:none}}
+
+@media(min-width:781px){
+  .project-feature{display:flex;flex-direction:column}
+  .project-feature .project-art{flex:1;height:auto;min-height:420px}
+}
