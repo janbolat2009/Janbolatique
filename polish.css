@@ -136,3 +136,58 @@ dialog[open]::backdrop{backdrop-filter:blur(6px)}
   .project-feature{display:flex;flex-direction:column}
   .project-feature .project-art{flex:1;height:auto;min-height:420px}
 }
+
+/* SAT result in Awards & results */
+.sat-score {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 50px);
+  margin-bottom: 18px;
+  padding: clamp(20px, 4vw, 42px);
+  border-radius: 13px;
+  background: var(--dark);
+  color: #fff;
+}
+
+.sat-score h3 {
+  margin: 0 0 3px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.sat-score time, .sat-total-label, .sat-total span, .sat-breakdown span, .sat-breakdown small {
+  color: #c2c9c0;
+  font-size: .875rem;
+}
+
+.sat-total-label { margin: 18px 0 3px; }
+.sat-total { margin: 0; line-height: 1; white-space: nowrap; }
+.sat-total strong {
+  color: var(--accent);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -.06em;
+}
+
+.sat-breakdown { margin: 0; }
+.sat-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.sat-breakdown > div:first-child { border-top: 1px solid rgba(255,255,255,.2); }
+.sat-breakdown dt { font-weight: 700; line-height: 1.35; }
+.sat-breakdown small { display: block; font-weight: 400; }
+.sat-breakdown dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sat-breakdown dd strong { color: var(--accent); font-size: 1.45rem; }
+
+@media (max-width: 560px) {
+  .sat-score { grid-template-columns: minmax(0, 1fr); }
+}
