@@ -72,7 +72,7 @@
     });
   }
   renderContentLists();
-  $$(".project-card[data-project]").forEach(card => {
+  $$(".orbit-panel[data-project]").forEach(card => {
     const project = config.projects?.[card.dataset.project];
     if (!project) return;
     $(".project-info h3", card).textContent = project.title;
@@ -223,60 +223,12 @@
   }, { threshold: 0.5 });
   counters.forEach(counter => counterObserver.observe(counter));
 
-  // Booking is ready for a configured scheduler. Until then, it prepares a
-  // meeting request with the selected type and duration in the visitor's zone.
+  // Booking: the form itself lives in v2.js; here only the dialog openers.
   const bookingModal = $("#booking-modal");
-  const meetingOptions = $$(".meeting-option", bookingModal);
-  const bookingNext = $("#booking-next", bookingModal);
-  const bookingContinue = $("#booking-continue", bookingModal);
-  const bookingChoice = $("#booking-choice", bookingModal);
-  const bookingNote = $("#booking-note", bookingModal);
-  const bookingFoot = $("#booking-foot", bookingModal);
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "local timezone";
-  $("#visitor-timezone").textContent = zone;
-  let chosenMeeting = null;
-  function updateBookingLink() {
-    if (!chosenMeeting) return;
-    const meeting = config.meetings?.[chosenMeeting];
-    if (!meeting) return;
-    const bookingUrl = meeting.bookingUrl || config.bookingUrl;
-    const bookingHostname = bookingUrl ? new URL(bookingUrl, window.location.href).hostname : "";
-    const isGoogleAppointmentPage = /(^|\.)calendar\.google\.com$/.test(bookingHostname) || /(^|\.)calendar\.app\.google$/.test(bookingHostname);
-    bookingChoice.textContent = `${meeting.title}${isGoogleAppointmentPage ? "" : ` · ${meeting.duration} minutes`} · ${zone}`;
-    bookingNext.hidden = false;
-    if (bookingUrl) {
-      bookingFoot.textContent = "Available times and confirmation are provided by the calendar service.";
-      const url = new URL(bookingUrl, window.location.href);
-      if (!isGoogleAppointmentPage) {
-        url.searchParams.set("duration", String(meeting.duration));
-        url.searchParams.set("meeting", meeting.title);
-      }
-      bookingContinue.href = url.toString();
-      bookingContinue.target = "_blank";
-      bookingContinue.rel = "noreferrer";
-      bookingContinue.innerHTML = 'Continue to scheduling <span aria-hidden="true">↗</span>';
-      bookingNote.textContent = isGoogleAppointmentPage
-        ? "Choose an available time on Google Calendar’s booking page. Google will add the meeting to the calendar and send a confirmation."
-        : "Choose an available time on the scheduling page. The provider will send the confirmation.";
-    } else {
-      bookingFoot.textContent = "No calendar is connected yet. Select a meeting type to prepare an email request.";
-      const subject = encodeURIComponent(`Meeting request: ${meeting.title}`);
-      const body = encodeURIComponent(`Hi Janbolat,\n\nI'd like to arrange a ${meeting.title} (${meeting.duration} minutes).\nMy timezone: ${zone}\n\nA few times that work for me:\n\n`);
-      bookingContinue.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
-      bookingContinue.removeAttribute("target");
-      bookingContinue.removeAttribute("rel");
-      bookingContinue.innerHTML = 'Request this meeting <span aria-hidden="true">↗</span>';
-      bookingNote.textContent = "A calendar account is not connected yet. This prepares an email request; meeting times can be confirmed by email.";
-    }
-  }
+  $("#visitor-timezone").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "local timezone";
   $$(".booking-trigger").forEach(button => button.addEventListener("click", () => {
     closeMenu();
     if (!bookingModal.open) bookingModal.showModal();
-  }));
-  meetingOptions.forEach(button => button.addEventListener("click", () => {
-    chosenMeeting = button.dataset.meeting;
-    meetingOptions.forEach(option => option.classList.toggle("selected", option === button));
-    updateBookingLink();
   }));
 
   // Project detail data lives in config.js; optional role/status are omitted
@@ -428,13 +380,6 @@
   $$(".modal-close").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
   [bookingModal, caseModal, commandModal].forEach(dialog => {
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => {
-      if (dialog === bookingModal) {
-        chosenMeeting = null;
-        meetingOptions.forEach(option => option.classList.remove("selected"));
-        bookingNext.hidden = true;
-      }
-    });
   });
   $("#year").textContent = String(new Date().getFullYear());
   if (config.availability) $(".availability-copy").textContent = config.availability;
